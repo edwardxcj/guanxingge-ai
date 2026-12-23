@@ -1,0 +1,127 @@
+/* 观星阁 · 排盘、典藏与记录 */
+@media screen {
+ :root {
+   --tp-mode:dark; --tp-ground:#0b0b0d; --tp-sheet:#1c1b1a; --tp-field:#100f0e;
+   --tp-ink:#fcf5e9; --tp-dim:#cebfaa; --tp-title:#fff0c6; --tp-accent:#f5cc84;
+   --tp-foil:#d4a15e; --tp-glint:#ffe9b8; --tp-on:#30200e; --tp-line:#cea968;
+   --tp-dusk:#392d22; --tp-night:#100f10; --tp-lamp:#ffdd94;
+ }
+
+ /* Map the site's existing semantic colors only inside the intended surfaces. */
+ html[data-page] :is(.page,#modal,.below,footer),
+ html[data-page]:not([data-page="home"]) #siteHeader {
+   color-scheme:var(--tp-mode);
+   --bg:var(--tp-ground); --panel:var(--tp-sheet); --deep:var(--tp-field);
+   --bar:var(--tp-sheet); --text:var(--tp-ink); --muted:var(--tp-dim);
+   --gold:var(--tp-accent); --soft:var(--tp-title);
+   --border:color-mix(in srgb,var(--tp-line) 35%,transparent);
+   --tp-key:color-mix(in srgb,var(--tp-line) 63%,var(--deep));
+   --tp-wash:color-mix(in srgb,var(--gold) 9%,var(--panel));
+   --tp-copy:color-mix(in srgb,var(--text) 80%,var(--muted));
+   color:var(--text);
+ }
+ html[data-page]:not([data-page="home"]) body {background:var(--tp-ground)}
+ html[data-page]:not([data-page="home"]) body::before {
+   background:var(--landscape,none) 50% 36% / cover no-repeat;
+   opacity:.125; filter:blur(3px); inset:-8px; pointer-events:none;
+ }
+ html[data-page] .page .pagehead :is(h1,.dim) {text-shadow:none}
+ html[data-page] .page .pagehead :is(.crumb,.dim) {color:var(--tp-copy)}
+ html[data-page] .page .panel:not(.tr-scene,#diceBoard),
+ html[data-page] .page .aiReview,html[data-page] #modal {
+   background:linear-gradient(130deg,color-mix(in srgb,var(--tp-sheet) 95%,var(--tp-line)),var(--tp-sheet) 78%);
+   border-color:var(--border);
+   box-shadow:0 10px 32px color-mix(in srgb,var(--tp-night) 11%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--tp-line) 5%,transparent);
+ }
+ html[data-page] #modal {box-shadow:0 24px 90px #06061366;border-color:var(--tp-key)}
+ html[data-page] #modal::backdrop {background:color-mix(in srgb,var(--tp-night) 67%,transparent)}
+ html[data-page] .below {border-color:var(--border); background:var(--tp-ground)}
+ html[data-page] .below::before {background:var(--gold);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--border)}
+ html[data-page] .below .teaser small,html[data-page] footer button {color:var(--gold)}
+ html[data-page] footer {background:var(--tp-ground);color:var(--muted);border-color:var(--border)}
+ html[data-page] :is(.below,footer) button:hover {color:var(--soft); text-decoration:underline; text-underline-offset:.3em}
+
+ /* The navigation has six labels, a record link and audio controls. */
+ html[data-page]:not([data-page="home"]) #siteHeader {
+   background:linear-gradient(105deg,var(--bar),var(--tp-wash) 53%,var(--bar));border-color:var(--border)
+ }
+ html[data-page]:not([data-page="home"]) #siteHeader .head {gap:14px}
+ html[data-page]:not([data-page="home"]) #siteHeader .nav {gap:clamp(14px,2.1vw,40px)}
+ html[data-page]:not([data-page="home"]) #siteHeader :is(.nav button,.music,.history,.menu) {color:var(--tp-copy)}
+ html[data-page]:not([data-page="home"]) #siteHeader :is(.brand,button:hover,.on,.music[aria-pressed=true]) {color:var(--gold)}
+ html[data-page]:not([data-page="home"]) #siteHeader .nav button.on::after {background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:none}
+ html[data-page]:not([data-page="home"]) #siteHeader .nav button.on::before {background:var(--gold);box-shadow:none}
+ html[data-page]:not([data-page="home"]) #siteHeader .music {filter:none}
+ html[data-page]:not([data-page="home"]) #siteHeader .music::after {box-shadow:0 1px var(--bar)}
+ html[data-page]:not([data-page="home"]) #siteHeader .history::before {border-color:var(--border)}
+ html[data-page]:not([data-page="home"]) #siteHeader .tools {gap:clamp(7px,1vw,16px)}
+ @media(max-width:960px){
+   html[data-page]:not([data-page="home"]) #siteHeader .nav.open {gap:0;background:var(--bar);grid-template-columns:repeat(3,1fr)}
+   html[data-page]:not([data-page="home"]) #siteHeader .nav.open .on {background:var(--tp-wash)}
+   html[data-page]:not([data-page="home"]) #siteHeader .menu {padding:8px 4px}
+ }
+ @media(max-width:480px){
+   html[data-page]:not([data-page="home"]) #siteHeader .head {width:94%;gap:4px}
+   html[data-page]:not([data-page="home"]) #siteHeader .tools {gap:3px}
+   html[data-page]:not([data-page="home"]) #siteHeader .history {padding:8px 5px;gap:4px}
+   html[data-page]:not([data-page="home"]) #siteHeader .history::before {display:none}
+ }
+ @media(max-width:390px){
+   html[data-page]:not([data-page="home"]) #siteHeader .history {font-size:0;gap:0;width:35px;justify-content:center}
+   html[data-page]:not([data-page="home"]) #siteHeader .history .ico {width:19px;height:19px}
+ }
+
+ /* Inputs, actions and the text shared by all readings. */
+ html[data-page] :is(.page,#modal) :is(label,legend,.meter,table,.years,summary,.tr-note,.tr-read small,.tr-controls small) {color:var(--tp-copy)}
+ html[data-page] .page.result :where(p:not(.meta,.dim,.warm,.gold)),
+ html[data-page] :is(.page,#modal) :is(.essay,.side,.article,.topic,.basis,.aiReview,.tr-read,.tr-summary,.dg-cards,details) p,
+ html[data-page] #modal p {color:var(--tp-copy)}
+ html[data-page] :is(.page,#modal) :is(.meta,th,.allBasis summary,.tabs button,.basis .meta,.individual .meta) {color:var(--muted)}
+ html[data-page] :is(.page,#modal) :is(a:hover,.tabs button:is(.on,:hover),.basis b,details[open] summary,.experiment b) {color:var(--gold)}
+ html[data-page] :is(.page,#modal) :is(input,select,textarea,.filterbar button) {border-color:var(--tp-key);color:var(--text);accent-color:var(--gold)}
+ html[data-page] :is(.page,#modal) :is(input,select,textarea) {background-color:var(--deep)}
+ html[data-page] :is(.page,#modal) :is(input,textarea)::placeholder {color:var(--muted);opacity:1}
+ html[data-page] :is(.page,#modal) :is(input,select,textarea):focus {
+   border-color:var(--gold);box-shadow:0 0 0 3px var(--tp-wash);
+ }
+ html[data-page] :is(.page,#modal,.below,footer) :is(a,summary,button):focus-visible,
+ html[data-page]:not([data-page="home"]) #siteHeader button:focus-visible {outline-color:var(--gold)}
+ html[data-page] :is(.page,#modal) :is(.btn,.jump button,.filterbar button) {color:var(--soft);background:var(--panel);border-color:var(--tp-key)}
+ html[data-page] :is(.page,#modal) :is(.btn:not(.primary):hover,.filterbar button:is(.on,:hover),.hexitem:is(.on,:hover),.pal.chief,.jump button:hover) {
+   color:var(--gold);border-color:var(--gold);background:var(--tp-wash)
+ }
+ html[data-page] :is(.page,#modal) .btn.primary {
+   background:linear-gradient(115deg,var(--tp-foil),var(--tp-glint) 52%,var(--tp-foil));
+   border-color:var(--tp-foil);color:var(--tp-on);
+   box-shadow:inset 0 0 0 1px #0002,inset 0 0 0 3px #fff2
+ }
+ html[data-page] :is(.page,#modal) .btn.primary:hover {filter:none;box-shadow:inset 0 0 0 2px #fff3,0 4px 17px var(--border)}
+ html[data-page] :is(.page,#modal) :is(.note,.experiment,.basis,.dvDay span,.dvOrder span) {background:var(--deep)}
+ html[data-page] :is(.page,#modal) :is(.note,.experiment) {color:var(--tp-copy);border-left-color:var(--gold)}
+ html[data-page] .page :is(.jointSummary>div+div,.tr-controls fieldset span) {border-color:var(--border)}
+ html[data-page] .page :is(.citePair summary span,.tr-read h2 span) {color:var(--gold);background:var(--tp-wash);border-color:var(--border)}
+ html[data-page] .page .citePair summary span+span {background:var(--deep);color:var(--text)}
+ html[data-page] .page .jump {background:var(--bg)}
+ html[data-page] .page .meter>div {background:var(--border)}
+ html[data-page] .page .entry:hover {border-color:var(--gold)}
+ html[data-page] .page .tr-controls fieldset span {background:var(--deep)}
+ html[data-page] .page .tr-controls fieldset input:checked+span {color:var(--gold);border-color:var(--gold);background:var(--tp-wash)}
+ html[data-page] .page .tr-controls fieldset input:focus-visible+span {outline-color:var(--gold)}
+
+ /* Keep the luminous instruments on dark velvet, in the black and gold palette. */
+ html[data-page] .page :is(.sideArt,.tr-scene,#diceBoard) {
+   --soft:#fff0d7;--gold:var(--tp-lamp);--muted:#e3e5f4;--text:#fffaff;
+   --panel:var(--tp-dusk);--deep:var(--tp-night);--tp-key:var(--tp-lamp);
+   --tp-copy:#e7e9ff;--tp-wash:var(--tp-night);
+   color-scheme:dark;color:var(--text);
+   background:radial-gradient(ellipse at 50% 42%,var(--tp-dusk),var(--tp-night) 90%)
+ }
+ html[data-page] .page #diceBoard {
+   background:linear-gradient(155deg,color-mix(in srgb,var(--tp-dusk) 87%,transparent),var(--tp-night)),
+     var(--landscape,none) 50% 65% / cover no-repeat
+ }
+ html[data-page] .page :is(#diceBoard,.tr-scene) .btn.primary {color:var(--tp-on)}
+ html[data-page] .page #diceBoard #dgForm input {color:var(--text);background-color:var(--deep)}
+ html[data-page] .page .tr-plate.tr-pal5 {background:radial-gradient(ellipse,var(--tp-dusk),var(--tp-night));color:var(--tp-lamp)}
+ html[data-page] .page .tr-choice[aria-pressed=true] .tr-plate.tr-pal5 {background:radial-gradient(ellipse,#875594,var(--tp-night))}
+}

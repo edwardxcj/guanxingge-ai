@@ -1,0 +1,237 @@
+/* Onyx. The display subset is limited to the wordmark and navigation. */
+@font-face{font-family:Onyx;src:url(onyx-sc.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Kai;src:url(wen.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Silk;src:url(wen-fine.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Cormorant;src:url(cormorant.woff2) format('woff2');font-display:swap}
+:root{--landscape:url(onyx.jpg);--onyx:Onyx,var(--serif);--script:Kai,"Kaiti SC",var(--serif);--engraved:Silk,var(--script);--foil:#e3bf86;--ivory:#f3e4c9}
+:root:lang(en){--onyx:Cormorant,Georgia,serif;--script:Cormorant,Georgia,serif;--engraved:var(--script)}
+@media screen{
+[data-page=home] body{background:var(--tp-ground);color-scheme:dark}
+[data-page=home] body::before{display:none}
+[data-page=home] #siteHeader{position:absolute;inset:0 0 auto;background:transparent;border:0;pointer-events:none}
+.frontHead,.themeHero{--highlight:#f8d296;color:var(--ivory);font-family:var(--script)}
+.frontHead,.frontHead button,.utilities,.portal,.readLinks,.readLinks button,.orreryBar,.orreryBar button,.homeAlmanac,.homeAlmanac button,#siteHeader .locale{
+ display:flex;align-items:center;justify-content:center
+}
+.frontHead{
+ height:clamp(66px,min(6.4vw,12svh),155px);padding:0 max(2.4%,env(safe-area-inset-right)) 0 max(2.9%,env(safe-area-inset-left));justify-content:space-between;
+ font-family:var(--onyx);font-size:clamp(16px,min(1.58vw,3.2svh),37px);text-shadow:0 1px 6px #000,0 1px 14px #000
+}
+.frontHead button{pointer-events:auto;min-height:42px;font-weight:400;color:inherit;letter-spacing:.11em;white-space:nowrap;text-shadow:inherit}
+#siteHeader :is(.wordmark,.brand){
+ color:#fff0d8;font-family:var(--onyx);gap:.24em;font-weight:400;letter-spacing:.035em;line-height:1.1
+}
+#siteHeader .wordmark{font-size:clamp(28px,min(3.28vw,6.2svh),75px)}
+#siteHeader .crest{width:1.64em;height:1.64em;flex:none;overflow:visible;transition:transform .8s cubic-bezier(.21,.8,.17,1)}
+#siteHeader :is(.wordmark,.brand):hover .crest{transform:rotate(45deg)}
+#siteHeader :is(.wordmark,.brand) span,.jointLink span{color:#ffefd5;text-shadow:0 1px 9px #000b;padding:.08em .02em}
+#siteHeader .utilities{padding-bottom:.83em;color:#f7e6cd}
+#siteHeader .utilities button{font-family:var(--onyx);letter-spacing:.04em}
+@media(min-width:481px){#siteHeader .utilities .history .ico{display:none}}
+.utilities{gap:clamp(17px,2.7vw,66px)}
+#siteHeader .history{gap:.48em;padding:0;font-size:inherit;font-family:var(--script);background:none;letter-spacing:.09em}
+#siteHeader .history:before,#siteHeader .music:after{display:none}
+#siteHeader .history .ico{width:1.16em;height:1.16em;color:var(--foil)}
+#siteHeader .music{width:max(1.85em,32px);color:var(--foil);filter:none}
+#siteHeader .wave{width:1.5em;height:1.3em;overflow:visible}
+#siteHeader .wave path{transform-origin:center;transform:scaleY(.68);transition:transform .3s}
+#siteHeader .music[aria-pressed=true] .wave path{animation:pulseWave .87s ease alternate infinite}
+#siteHeader .music[aria-pressed=true] path:nth-child(2n){animation-delay:-.4s}
+#siteHeader .music[aria-pressed=true] path:nth-child(3n){animation-delay:-.65s}
+@keyframes pulseWave{from{transform:scaleY(.4)}to{transform:scaleY(1.15)}}
+#siteHeader .locale{font:400 1em/1 var(--script);gap:.48em;letter-spacing:.02em;min-height:40px;color:var(--ivory)}
+.locale i{display:block;width:1px;height:.86em;background:#dfc28b8f;transform:skew(-19deg)}
+.locale [lang=en]{font:500 .86em/1 Georgia,serif;letter-spacing:.045em}
+html[lang=en] .locale [lang=zh-CN]{font-family:Kai,serif}
+html[lang=en] .locale [lang=zh-CN],html[lang=zh-CN] .locale [lang=en]{opacity:.7}
+html[lang=en] .locale [lang=en],html[lang=zh-CN] .locale [lang=zh-CN]{color:#ffda98}
+#siteHeader .locale:hover span{opacity:1;color:#ffdfa7}
+#siteHeader .utilities button:hover,.themeHero button:hover,.homeAlmanac button:hover{color:var(--highlight)}
+.frontHead button:focus-visible,.themeHero button:focus-visible,.homeAlmanac button:focus-visible{outline-color:var(--highlight)}
+.themeHero{position:relative;height:100svh;min-height:clamp(452px,26vw,620px);isolation:isolate;background:#000}
+.artTitle{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;pointer-events:none}
+.portals,.readLinks{position:absolute;z-index:2;left:max(2.55%,env(safe-area-inset-left))}
+.portals{display:flex;flex-direction:column;top:15.2%;bottom:23.7%;width:24.5%}
+.portal{
+ position:relative;flex:1;justify-content:flex-start;gap:.96em;color:#fff0d9;white-space:nowrap;min-height:0;
+ font:400 clamp(18px,min(2.60vw,4.9svh),74px)/1.28 var(--onyx);letter-spacing:.115em;
+ text-shadow:0 1px 6px #000;transition:color .3s
+}
+.engraving{width:2.56em;height:2.106em;flex:none;overflow:visible;transition:transform .46s,filter .46s}
+.portalName{position:relative;transition:transform .42s}
+.portal i{display:none}
+.portalName:before,.portalName:after{content:'';position:absolute;pointer-events:none;opacity:0;transition:opacity .25s,transform .4s;transform:scaleX(.32)}
+.portalName:before{left:-.8em;right:-.7em;bottom:-.32em;height:.62em;filter:blur(3px);background:radial-gradient(ellipse at center,#fbc27877,transparent 67%)}
+.portalName:after{left:-.65em;right:-.45em;bottom:-.05em;height:2px;background:linear-gradient(90deg,transparent,#c0874099 21%,#ffdc9c 45%,#fff7dc 50%,#ffdc9c 55%,#c0874099 77%,transparent)}
+.portals:not(:has(.portal:hover,.portal:focus-visible)) .portal[data-act="go:astro"] .portalName:before,
+.portals:not(:has(.portal:hover,.portal:focus-visible)) .portal[data-act="go:astro"] .portalName:after,
+.portal:is(:hover,:focus-visible) .portalName:before,.portal:is(:hover,:focus-visible) .portalName:after{opacity:1;transform:none}
+.portal:is(:hover,:focus-visible) .engraving{transform:scale(1.075);filter:drop-shadow(0 0 7px #f7c57963)}
+.portal:is(:hover,:focus-visible) .portalName{transform:translateX(.12em)}
+.readLinks{top:81.5%;white-space:nowrap;left:max(2.97%,env(safe-area-inset-left))}
+.readLinks button{position:relative;letter-spacing:.11em;font-weight:400;line-height:1.2}
+.readLinks .jointLink{
+ width:7.15em;height:2em;min-height:44px;justify-content:flex-start;padding:0 0 .32em .26em;
+ font:400 clamp(21px,min(3.24vw,6.12svh),86px)/1.24 var(--onyx);color:#ffefd5
+}
+.crossing{position:absolute;bottom:0;left:0;width:100%;overflow:visible;transform-origin:left;transition:transform .6s,filter .42s}
+.jointLink:is(:focus-visible,:hover) .crossing{transform:scaleX(1.055);filter:drop-shadow(0 0 6px #ffc3799c)}
+.jointLink:is(:focus-visible,:hover) span{filter:brightness(1.15) drop-shadow(0 0 10px #ffdc875c)}
+.readLinks .baziLink{display:none}
+html[lang=en] .portal{letter-spacing:.03em;gap:.72em;font-size:clamp(17px,min(2.32vw,4.55svh),68px)}
+html[lang=en] .portal i{width:1em}
+html[lang=en] .readLinks button,html[lang=en] #siteHeader button{letter-spacing:.026em}
+html[lang=en] #siteHeader :is(.wordmark,.brand){font-family:var(--script);font-size:clamp(23px,2.2vw,46px)}
+html[lang=en] .readLinks .jointLink{font-size:clamp(18px,min(2.28vw,4.8svh),64px);width:9.9em;height:2.55em}
+html[lang=en] .utilities{font-size:1.12em}
+
+/* The camera measures this full area. The still plate is only a fallback. */
+.orreryView,.orreryStage,.orreryArt{position:absolute;inset:0;overflow:hidden}
+.orreryView{z-index:1;background:#000}
+.orreryArt{pointer-events:none;background:var(--landscape) 70% center / cover no-repeat}
+.orreryStage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.orreryHit{
+ position:absolute;inset:0 0 0 30%;z-index:2;background:transparent;outline-offset:-5px;cursor:grab;
+ touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent
+}
+.orreryHit:active{cursor:grabbing}
+.orreryBar{
+ position:absolute;z-index:4;right:max(2.8%,env(safe-area-inset-right));bottom:max(2.3%,env(safe-area-inset-bottom));
+ gap:clamp(7px,.93vw,21px);font-size:clamp(17px,1.3vw,28px);color:#f7deae
+}
+.orreryBar button{
+ position:relative;width:clamp(34px,2.43vw,53px);aspect-ratio:1;border-radius:50%;
+ border:1px solid transparent;background:#0b08057d;filter:drop-shadow(0 1px 3px #000)
+}
+.orreryBar button:hover,.orreryExit:hover{background:#3a2a16e8;border-color:#f9d497}
+.orreryBar .ico{width:1.05em;height:1.05em}
+.orreryExit{display:none}
+.homeAlmanac{--highlight:#f3c680;justify-content:space-between;margin:24px auto 0;letter-spacing:.055em;color:var(--tp-title);font-family:var(--serif)}
+.homeAlmanac button{gap:.6em;min-height:40px}
+.homeAlmanac .stamp{color:inherit;text-shadow:none;font-family:inherit;gap:.8em}
+.homeAlmanac .stamp i{background:var(--tp-line)}
+.homeAlmanac .stampOrn{width:7px;height:7px;transform:rotate(45deg)}
+.starAccess{white-space:nowrap}
+.starAccess svg{width:1.25em;height:1.25em}
+
+@media(hover:hover) and (min-width:901px) and (orientation:landscape){
+ .themeHero:not(.isViewing) .orreryBar{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+ .themeHero:not(.isViewing) .orreryView:is(:focus-within,:hover) .orreryBar{opacity:1;transform:none}
+}
+@media(max-aspect-ratio:1/1),(max-width:539px){
+ #siteHeader .utilities{padding-bottom:0}
+ .portals .portalName:before,.portals .portalName:after{display:none}
+ .readLinks .jointLink{width:6em}
+}
+ /* Portrait phones and tablets reserve a separate area for the menu. */
+@media(max-aspect-ratio:1/1),(max-width:539px){
+ .frontHead{height:70px;padding:0 4.5%;font-size:clamp(15px,3.9vw,19px);background:linear-gradient(#000f,#000c 55%,transparent)}
+ #siteHeader .wordmark,html[lang=en] #siteHeader .wordmark{font-size:clamp(22px,6vw,32px);letter-spacing:.04em;gap:.24em}
+ html[lang=en] #siteHeader .wordmark{font-size:clamp(18px,5vw,29px)}
+ .utilities{gap:clamp(10px,3.8vw,20px);padding:0}
+ .frontHead .headBazi{display:none}
+ .themeHero .orreryBar button{background:#090603bd}
+ #siteHeader .utilities .history .ico{width:1.45em;height:1.45em}
+ .themeHero{
+  --edge:clamp(16px,4.7vw,34px);--deck:clamp(166px,44vw,235px);
+  --foot:calc(var(--deck) + 2 * var(--edge) + 62px + env(safe-area-inset-bottom));
+  --art-height:clamp(300px,100svh - var(--foot),max(595px,98vw));
+  height:calc(var(--art-height) + var(--foot));min-height:0;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:var(--edge);
+  padding-bottom:calc(var(--edge) + env(safe-area-inset-bottom))
+ }
+ .orreryView{bottom:auto;width:100%;height:var(--art-height)}
+ .orreryStage{mask-image:linear-gradient(#000 0 calc(100% - 77px),transparent)}
+ .orreryArt{background-position:75% 45%}
+ .orreryHit{inset:0}
+ .orreryBar{bottom:10px;right:5%;gap:clamp(7px,2.65vw,15px)}
+ .portals{
+  position:relative;inset:auto;width:min(94%,674px);height:var(--deck);display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;
+ }
+ .portal,html[lang=en] .portal{
+  flex-direction:column;justify-content:center;gap:.42em;line-height:1.2;height:100%;
+  font-size:clamp(17px,4.65vw,24px);letter-spacing:.09em;text-shadow:none;font-family:var(--onyx)
+ }
+ .portal .engraving{width:2.64em;height:2.17em}
+ .portal i{display:none}
+ .portal:is(:hover,:focus-visible) .portalName{transform:none}
+ html[lang=en] .portal{font-size:clamp(15px,4.1vw,23px);letter-spacing:0}
+ .readLinks{position:relative;inset:auto;gap:clamp(14px,5vw,38px);height:62px}
+ .readLinks button{min-height:45px;letter-spacing:.1em}
+ .readLinks .jointLink{font-size:clamp(17px,5.1vw,25px)}
+ html[lang=en] .readLinks .jointLink{font-size:clamp(16px,4.8vw,24px)}
+ .readLinks .baziLink{display:flex;font-size:clamp(16px,4.4vw,22px);gap:.5em}
+ .readLinks .baziLink:after{content:"";width:.42em;height:.42em;transform:rotate(45deg);border:solid var(--foil);border-width:1px 1px 0 0}
+}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+ .homeAlmanac{font-size:14px;margin-top:15px;gap:10px}
+ .homeAlmanac .stamp{flex-direction:column;align-items:flex-start;gap:2px;font-size:.94em;letter-spacing:0}
+ .homeAlmanac .stamp i{display:none}
+}
+@media(max-width:480px){
+ #siteHeader .history span{display:none}
+ #siteHeader .history{min-width:32px;min-height:40px}
+ #siteHeader .history .ico{width:21px!important;height:21px!important}
+ #siteHeader .locale{gap:.4em;font-size:15px}
+ .utilities{gap:10px}
+}
+@media(max-width:365px){
+ .frontHead .utilities{gap:4px}
+ .homeAlmanac{font-size:12px;width:94%}
+ html[lang=en] .portal{font-size:14.5px}
+}
+@media(min-width:540px) and (orientation:landscape) and (max-width:900px){
+ .portal,html[lang=en] .portal{font-size:2.63vw;gap:.6em}
+ .portal i{display:none}
+ .readLinks .jointLink{font-size:2.4vw}
+ html[lang=en] .readLinks .jointLink{font-size:2.13vw}
+ .frontHead{height:62px}
+ #siteHeader .utilities{padding-bottom:0}
+}
+@media(min-width:540px) and (orientation:landscape) and (max-height:520px){
+ .themeHero{min-height:354px}
+ .frontHead{height:48px}
+ #siteHeader .wordmark{font-size:23px}
+ .portals{top:14%;bottom:22%}
+ .portal,html[lang=en] .portal{font-size:min(5.2svh,2.45vw)}
+ .readLinks{top:80%}
+ .readLinks .jointLink,html[lang=en] .readLinks .jointLink{font-size:min(4.6svh,2.25vw);min-height:39px}
+ .orreryBar{bottom:max(4%,env(safe-area-inset-bottom))}
+}
+@media(pointer:coarse){
+ .orreryBar button{width:40px}
+ .orreryBar button:before{content:'';position:absolute;inset:-2px;border-radius:50%}
+}
+@media(prefers-reduced-motion:reduce){#siteHeader .wave path{animation:none!important}#siteHeader .music[aria-pressed=true] path{transform:none}}
+@media(forced-colors:active){#siteHeader :is(.wordmark,.brand) span,.jointLink span{color:ButtonText}}
+/* Only the instrument becomes fixed. The document keeps its scroll offset. */
+html.orreryOpen,html.orreryOpen body{overflow:hidden;overscroll-behavior:none}
+html.orreryOpen :is(#siteHeader,.homeAlmanac,.below,footer),
+.isViewing :is(.portals,.readLinks,.artTitle){visibility:hidden}
+.themeHero.isViewing{z-index:15}
+.isViewing .orreryView{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:5}
+.isViewing .orreryStage{mask-image:none}
+.isViewing .orreryHit{inset:0;touch-action:none!important}
+.isViewing .orreryBar{bottom:max(22px,env(safe-area-inset-bottom));right:max(3.5%,env(safe-area-inset-right))}
+.isViewing .orreryBar [data-act=orbitView]{display:none}
+.isViewing .orreryExit{
+ display:flex;align-items:center;gap:.52em;position:absolute;top:max(18px,env(safe-area-inset-top));
+ right:max(3.5%,env(safe-area-inset-right));z-index:4;min-height:44px;padding:7px 15px;
+ font-size:1rem;letter-spacing:.055em;background:#090603c9;color:#fff0ce;border:1px solid #e3c99499;border-radius:25px
+}
+@media(max-width:760px),(orientation:portrait){
+ .isViewing .orreryBar{left:50%;right:auto;transform:translateX(-50%);gap:16px}
+ .isViewing .orreryBar button{width:44px}
+}
+@media(prefers-reduced-motion:reduce){.themeHero *{transition:none!important}}
+}
+@media print{.themeHero,.homeAlmanac{display:none}}
+
+/* Keep the navigation legible even while zooming into the instrument. */
+@media screen and (min-width:540px) and (orientation:landscape){
+ .themeHero:not(.isViewing) .orreryView:after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,#000 1%,#000d 17%,#0006 23%,transparent 28%),radial-gradient(ellipse 42% 13% at 88% 0%,#000 0%,#000c 52%,transparent 100%)
+ }
+}

@@ -1,0 +1,168 @@
+/* Black enamel and warm metal shared by the observatory, library and reading desks. */
+@font-face{font-family:Song;src:url(song.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@media screen{
+ :root{
+  --tp-ground:#060605;--tp-sheet:#11100e;--tp-field:#0a0908;--tp-title:#f6e4c6;--tp-ink:#eee6d8;
+  --tp-accent:#e4c38d;--tp-line:#9c825e;--tp-dim:#bfb29e;
+  --lakeside:url(tide.jpg);--metal-line:linear-gradient(90deg,transparent,#ae874a91 24%,#ffe1a6 50%,#ae874a91 76%,transparent)
+ }
+ html[lang=zh-CN]{--script:Onyx,Song,var(--serif);--engraved:var(--script)}
+ html:lang(zh) :is(.formcols,.dg,.tr-page) :is(label,legend){font-family:var(--script);letter-spacing:.055em}
+ html:lang(zh) :is(.formcols,.dg,.tr-page) :is(input,select,textarea,small){font-family:var(--sans);letter-spacing:.015em}
+ html[data-page]:not([data-page=home]) body::before{
+  background:linear-gradient(180deg,#02020136,#07070594 58%,#070706ec),var(--lakeside) center top/cover no-repeat;
+  opacity:.54;filter:none;inset:0
+ }
+ html[data-page]:not([data-page=home]) #siteHeader{background:#050503b8;border-color:#e0b97b24}
+ html[data-page]:not([data-page=home]) #siteHeader .nav{gap:clamp(20px,2.2vw,42px)}
+ html[data-page]:not([data-page=home]) #siteHeader .nav button{font-size:clamp(15px,1.12vw,19px)}
+ html[data-page]:not([data-page=home]) #siteHeader .nav button.on{color:#ffdc9e}
+ html[data-page]:not([data-page=home]) #siteHeader .tools{color:#ecddc5;font-size:.94rem}
+ html[data-page]:not([data-page=home]) #siteHeader .brand{gap:.35em;letter-spacing:.095em}
+ html[data-page] #siteHeader .head{height:clamp(68px,5.55vw,90px)}
+ html[data-page] #siteHeader .head .crest{width:1.54em;height:1.54em}
+ html[data-page] #siteHeader .locale [lang=zh-CN]{font-family:Onyx,Song,var(--serif)}
+ html[data-page] #app .page .pagehead{padding:clamp(26px,4.6svh,64px) 0 clamp(26px,4.2svh,48px)}
+ html[data-page] #app .page .pagehead h1{font-size:clamp(2rem,3.4vw,3.35rem);color:#fae8c8;letter-spacing:.105em}
+ .page .pagehead h1 .engraving{width:1.25em;height:1.08em}
+ .pagehead .crumb{display:none}
+ html[data-page] #app .page .pagehead p.dim{color:#c4b8a7;font-size:.95em;line-height:1.85}
+ html[data-page] #app .page .pagehead .actions{gap:10px clamp(18px,2.3vw,34px)}
+ html[data-page] #app .page :is(.pagehead .actions,.tr-title,.tr-bar,.tr-nav) .btn:not(.primary),
+ html[data-page] #app .page .tr-note .btn{
+  border:0;border-radius:0;background:transparent;color:#dac398;padding:8px 0;font-size:1rem;min-height:42px;gap:8px
+ }
+ html[data-page] #app .page :is(.pagehead .actions,.tr-title,.tr-bar,.tr-nav) .btn:not(.primary):hover,
+ html[data-page] #app .page .tr-note .btn:hover{color:#ffe8c4;text-shadow:0 0 15px #ffd79c7d}
+ html[data-page] .page .panel:not(.tr-scene,#diceBoard),html[data-page] #app .page .aiReview,html[data-page] #modal{
+  border-radius:5px;background:linear-gradient(132deg,#1b1813d9 0,#0e0d0bf5 70%);border-color:#d6af6e32;
+  box-shadow:inset 0 1px 0 #e0c28806,0 12px 62px #0003
+ }
+ html[data-page] #modal{background:linear-gradient(150deg,#1e1912,#0b0a09 65%);border-color:#b99261a8;box-shadow:0 20px 92px #0009}
+ html[data-page] #app .page .formcols{gap:clamp(36px,7vw,130px)}
+ html[data-page] #app .page .formcols>.panel:not(.tr-scene,#diceBoard){background:none;box-shadow:none;border:none;padding:0}
+ html[data-page] #app .page .formcols>.side{padding-inline:clamp(0px,1vw,15px);overflow:visible}
+ html[data-page] #app .page .formcols>.side .note{background:none;padding:15px 0 0;border:0;border-top:1px solid #d6b07833;border-radius:0;color:#bbae9b}
+ .formcols>.side h2{color:#f1d4a8}
+ html[data-page] #app .page .formcols>.side p{font-size:.95rem;color:#d2c7b6}
+ html[data-page] #app .page .sideArt{
+  margin:0 0 24px;height:clamp(224px,21vw,335px);
+  mix-blend-mode:screen;background:radial-gradient(closest-side at 50% 46%,#cb974515,transparent);overflow:visible
+ }
+ .page .sideArt .relic{width:auto;height:95%;filter:saturate(.68);mix-blend-mode:screen}
+ .page .sideArt .relic::before{inset:-8%;border-radius:50%;border:1px solid #c69b5a3d;background:none;mask-image:linear-gradient(28deg,transparent 8%,black 40% 69%,transparent 90%)}
+ .page .sideArt::after,.page .sideArt::before{width:14%;opacity:.44}
+ .page .sideArt:hover .relic{transform:translateY(-4px)}
+ html[data-page] #app .formcols .tabs button{font-size:1.05rem;padding:8px 0 14px;letter-spacing:.06em}
+ html[data-page] #app .formcols .tabs button.on{color:#ffe2b2;position:relative}
+ html[data-page] #app .formcols .tabs button.on:after{content:"";position:absolute;bottom:-3px;left:50%;width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
+ html[data-page] #app .page .formcols :is(input:not([type=radio],[type=checkbox]),textarea,select,#place-open),html[data-page] #app .page.dg #diceBoard #dgForm input{
+  background-color:#100e0a42;border:0;border-radius:0;border-bottom:1px solid #c9b28b66;box-shadow:none;padding-left:5px
+ }
+ html[data-page] #app .page .formcols :is(input:not([type=radio],[type=checkbox]),textarea,select,#place-open):focus,html[data-page] #app .page.dg #diceBoard #dgForm input:focus{
+  border-bottom-color:#ffdb9f;background-color:#d1ab6510
+ }
+ html[data-page] #app .page :is(input,textarea)::placeholder{color:#afa392}
+ .page .formcols .dvOrder span{border-radius:0;border-color:#cfb08030}
+ html[data-page] #app .page .btn.primary{
+  min-height:46px;border:0;border-radius:0;position:relative;color:#ffe0ab;
+  padding:.6em 1.5em;font-weight:400;
+  background:var(--metal-line) center bottom/100% 1px no-repeat,radial-gradient(ellipse 49% 98% at 50% 106%,#eaa95326,transparent);
+  box-shadow:none;letter-spacing:.12em
+ }
+ html[data-page] #app .page .btn.primary:enabled:hover{
+  background-color:transparent;box-shadow:none;color:#fff1d3;
+  text-shadow:0 0 10px #f5c579a1;filter:brightness(1.12)
+ }
+ html[data-page] #app .page :is(.formbuttons,.dg-actions,.tr-bottom,.tr-controls) .btn.primary{
+  font-size:1.2rem;gap:.8em;justify-content:center;padding-inline:.95em
+ }
+ html[data-page] #app .page :is(.formbuttons,.dg-actions,.tr-bottom,.tr-controls) .btn.primary::after{
+  content:"";width:1.85em;height:.72em;flex:none;background:currentColor;clip-path:polygon(0 46%,94% 46%,75% 0,100% 50%,75% 100%,94% 54%,0 54%);
+  transition:transform .36s
+ }
+ html[data-page] #app .page .btn.primary:enabled:hover::after{transform:translateX(.22em)}
+ html[data-page=dice] body::before{
+  opacity:1;background:linear-gradient(180deg,#060503bb,#08060359 45%,#040301aa 73%,#050402 98%),var(--lakeside) center/100% 100% no-repeat
+ }
+ html[data-page=dice] body:has(.dg-result)::before{opacity:.66}
+ html[data-page] #app .page.dg #diceBoard{background:transparent;border:0;border-radius:0;box-shadow:none;padding:5px 0 20px}
+ html[data-page] #app .page.dg #diceBoard .btn.primary{color:#ffe1a6}
+ html[data-page] #app .page.dg #diceBoard .btn.primary:enabled:hover{color:#fff3d8}
+ #diceBoard .dg-stage figcaption{color:#f6e2c0;text-shadow:0 0 4px #000,0 1px 16px #000}
+ #diceBoard .dg-stage figcaption small{color:#e3d5bb}
+ .dg .dg-foot{font-size:.83rem}
+ .dg .dg-reading{background:linear-gradient(90deg,transparent,#05040399,transparent)}
+ #diceBoard .dg-stage figure::before,#diceBoard .dg-stage figure::after{position:relative;grid-area:1/1;box-sizing:border-box;align-self:end;bottom:auto;top:auto}
+ #diceBoard .dg-stage figure::before{align-self:stretch}
+ #diceBoard .dg-stage figure::after{height:14%;margin-bottom:3px}
+ .dg-stage figcaption{grid-area:2/1}
+ @media(max-width:720px){html[data-page=dice] body::before{background-size:cover}}
+
+ html[data-page] #app .page.dg #diceBoard::before{display:none}
+ html[data-page] #app .page.dg #dgForm label{font-weight:400}
+ html[data-page] #app .page.dg .dg-cards b{color:#e4c99e}
+ html[data-page] footer{background:none;opacity:.85}
+ @media(min-width:1050px) and (orientation:landscape){
+  #siteHeader .frontHead{padding:0 3.8% 0 4.2%;height:clamp(76px,min(8vw,14svh),160px)}
+  #siteHeader .wordmark{font-size:clamp(28px,min(2.65vw,5.25svh),60px);letter-spacing:.115em;gap:.38em}
+  #siteHeader .utilities{padding-bottom:0;font-size:.84em;gap:2.35vw}
+  .themeHero .portals{left:4.3%;top:18%;bottom:23%;width:21.6%}
+  .portals .portal{font-size:clamp(20px,min(2.21vw,4.15svh),60px);letter-spacing:.16em;gap:1.04em}
+  .portals .engraving{width:2.28em;height:1.77em}
+  .themeHero .readLinks{left:4.75%;top:82%}
+  .themeHero .jointLink{font-size:clamp(22px,min(2.54vw,5svh),66px);letter-spacing:.16em}
+  .themeHero:not(.isViewing) .orreryView:after{background:linear-gradient(90deg,#000 1%,#000d 19%,#0005 25%,transparent 33%),radial-gradient(ellipse 43% 17% at 86% 0%,#000 0%,#000c 51%,transparent)}
+  html[lang=en] .portals .portal{font-size:clamp(20px,min(2.18vw,4.45svh),64px);letter-spacing:.014em}
+ }
+ @media(max-width:1160px){
+  html[data-page]:not([data-page=home]) #siteHeader .nav{gap:1.44vw}
+  html[data-page] #app .page .formcols{gap:4vw}
+ }
+ @media(max-width:960px), (max-width:1160px) and (min-width:961px){
+  html[data-page]:not([data-page=home]) #siteHeader .nav.open{gap:0}
+ }
+ @media(max-width:960px){
+  html[data-page] #app .page .pagehead{gap:16px;padding-block:24px}
+  html[data-page] #app .page .formcols{grid-template-columns:1fr;gap:34px}
+  .page:has(.formcols){position:relative;--seal:clamp(88px,24vw,153px)}
+  html[data-page] #app .page:has(.formcols) .pagehead{position:relative;isolation:isolate;min-height:calc(36px + var(--seal));align-content:center;flex-direction:column;justify-content:center;align-items:stretch;padding-right:calc(var(--seal) + 22px);gap:5px}
+  .page:has(.formcols) .pagehead>div:first-child{flex:none}
+  .page:has(.formcols) .pagehead h1 .engraving{display:none}
+  html[data-page] #app .page:has(.formcols) .pagehead p.dim{font-size:.865rem;line-height:1.75}
+  html[data-page] #app .page:has(.formcols) .pagehead .actions{gap:3px 16px}
+  html[data-page] #app .page:has(.formcols) .pagehead .actions .btn:not(.primary){padding:4px 0;min-height:36px}
+  html[data-page] #app .page .formcols .side .sideArt{position:absolute;top:clamp(26px,7vw,42px);right:1%;display:flex;width:var(--seal);height:var(--seal);margin:0}
+  html[data-page] #app .page .formcols .side .sideArt .relic{width:100%;height:100%}
+  html[data-page] #app .page .formcols .side .sideArt .relic:before{inset:-6%}
+  html[data-page] #app .page .formcols>.side.panel:not(#diceBoard){border-top:1px solid #dfbf833b;padding:22px 0 0}
+  .page .sideArt::before,.page .sideArt::after{display:none}
+  .formcols .dvOrder{clear:both}
+ }
+ @media(max-width:720px){
+  html[data-page] #siteHeader .head{height:60px}
+  html[data-page] #app .page .pagehead{gap:6px;padding-block:20px}
+  html[data-page] #app .page .pagehead h1{font-size:1.84rem}
+  html[data-page] #app .page .pagehead .actions{column-gap:20px}
+  html[data-page] #app .page .pagehead .actions .btn:not(.primary){font-size:.94rem}
+  html[data-page] #app .page :is(.formbuttons,.dg-actions,.tr-bottom,.tr-controls) .btn.primary{font-size:1.04rem;padding-inline:.5em}
+  html[data-page] #app .page .formcols .tabs button{font-size:1rem;letter-spacing:.025em}
+  .page .formcols .formbuttons{flex-wrap:wrap;gap:10px}
+  .page .pagehead .actions:empty{display:none}
+ }
+ @media(max-width:479px){
+  .page:has(.formcols){--seal:clamp(76px,22vw,104px)}
+  html[data-page] #app .page:has(.formcols) .pagehead{padding-right:calc(var(--seal) + 12px)}
+  html[data-page] #app .page:has(.formcols) .pagehead .actions{margin-right:calc(0px - var(--seal))}
+  html[data-page] #app .page:has(.formcols) .pagehead h1{font-size:1.65rem}
+  html[lang=en][data-page] #app .page:has(.formcols) .pagehead .actions{margin-right:0}
+ }
+ html[data-page] #app .page .formcols .btn.wide.primary{max-width:min(100%,330px);margin-inline:auto;display:flex}
+ html[data-page] #app .page .formcols .dvOrder{gap:0}
+ html[data-page] #app .page .formcols .dvOrder span{background:none;border:none;border-bottom:1px solid #c5a16538;font:400 1.02rem/1.6 var(--script)}
+ html[data-page] #app .page .formcols>.panel:not(.side){overflow:visible}
+ @media(prefers-reduced-motion:reduce){
+  .page .sideArt:hover .relic{transform:none}
+  html[data-page] #app .page .btn.primary::after{transition:none}
+ }
+}

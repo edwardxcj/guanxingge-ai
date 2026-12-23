@@ -1,0 +1,138 @@
+/* Typography for the six ateliers, readings and library. */
+@media screen {
+ :root{--tp-ink:#f2eadd;--tp-ground:#090908;--tp-sheet:#151411;--tp-dim:#bfb3a0;--tp-title:#fae6c2;--tp-line:#b28f59;--tp-accent:#e3bd81;--tp-field:#0e0d0b}
+ #siteHeader .head{font-family:var(--script);font-size:1.04rem}
+ html[data-page]:not([data-page=home]) #siteHeader{background:linear-gradient(110deg,#090907,#110f0b 69%,#090908);border-color:#d7bb8429}
+ #siteHeader .nav{font:400 clamp(16px,1.27vw,21px)/1.4 var(--script)}
+ html[data-page]:not([data-page=home]) #siteHeader .nav{gap:clamp(12px,1.55vw,32px)}
+ html[data-page]:not([data-page=home]) #siteHeader .tools{gap:clamp(12px,1.5vw,26px)}
+ #siteHeader .brand,html[lang=en] #siteHeader .brand{font-size:clamp(22px,1.95vw,32px)}
+ html[lang=en] #siteHeader .nav{font-size:clamp(17px,1.28vw,23px)}
+ #siteHeader .nav button{letter-spacing:.09em}
+ html[lang=en] .nav button{letter-spacing:.02em}
+ html[data-page]:not([data-page=home]) body::before{opacity:.105;filter:blur(7px) saturate(.7)}
+ html[data-page] .page .panel:not(.tr-scene,#diceBoard),html[data-page] .page .aiReview,html[data-page] #modal{
+  background:linear-gradient(140deg,#1c1a16ec,#12110ff7 62%);border:1px solid #e5bd732d;border-radius:15px;
+  box-shadow:0 15px 52px #0002,inset 0 1px 0 #ffeec509
+ }
+ html[data-page] .page :is(.sideArt,.tr-scene,#diceBoard){--tp-dusk:#292017}
+ .page .sideArt:before,.page .sideArt:after{opacity:.74}
+ .sideArt .relic{filter:sepia(.57) saturate(.72)}
+ .page,.below,dialog{font-size:16px;letter-spacing:.015em;line-height:1.65;text-wrap:pretty}
+ .page .pagehead{padding-block:clamp(22px,3vw,48px) clamp(22px,2.2vw,34px);column-gap:28px}
+ .pagehead .crumb{margin-bottom:10px;font-size:.9rem;letter-spacing:.05em;opacity:.82}
+ html :is(.page,.below,#modal,.homeAlmanac) :is(h1,h2,h3,.btn,.tabs button,.link,.filterbar button,.tr-controls strong,.jump button,.dg-stage strong,.dvHex .link,.teaser,.subtitle),
+ html .homeAlmanac{font-family:var(--script);font-weight:400;font-synthesis:none}
+ .page .pagehead h1{font-size:clamp(2.1rem,3vw,3.4rem);display:flex;align-items:center;gap:.46em;line-height:1.35;margin:0 0 .28em;letter-spacing:.095em}
+ .pagehead h1 .engraving{width:1em;height:1em}
+ .pagehead h1 span{min-width:0}
+ .pagehead p{max-width:56em;line-height:1.8}
+ .pagehead>div:first-child{min-width:0;flex:1 1 50%}
+ html .page h2,html .below .titlebar h2,html #modal h2{font-size:clamp(1.36rem,1.72vw,1.65rem);line-height:1.45;letter-spacing:.065em}
+ html .page :is(h3,.dg-stage strong),html #modal h3{font-size:1.25rem;line-height:1.52;letter-spacing:.045em}
+ html .page .opinion h3{margin-bottom:.6em}
+ .page :is(.side,.essay,.topic,.tr-read,.article) p,dialog p{line-height:1.95;letter-spacing:.022em}
+ html[data-page] :is(.page,#modal) :is(.btn,.filterbar button,.jump button){
+  border:1px solid #bc996f66;border-radius:100px;background:#e4bf7d05;box-shadow:none;
+  font-size:1.04rem;line-height:1.42;justify-content:center;letter-spacing:.065em;transition:.2s
+ }
+ html[data-page] :is(.page,#modal) .btn.sm{font-size:.96rem}
+ html[data-page] :is(.page,#modal) .btn.primary{
+  font-size:1.09rem;letter-spacing:.075em;border-color:#d5b37b94;color:#f6d8a2;
+  background:linear-gradient(105deg,#3e2c1730,#c692472c 52%,#45351f55);box-shadow:inset 0 0 15px #ffc66407
+ }
+ html[data-page] :is(.page,#modal) .btn.primary:hover{background-color:#75593244;color:#ffebc5;border-color:#f7d194;box-shadow:0 0 24px #e4b66a12}
+ html[data-page] .page :is(.link,.tabs button){font-size:1.07rem;letter-spacing:.06em}
+ html[data-page] .page .tabs button.on{border-width:1px}
+ html[data-page] :is(.page,#modal) :is(input,textarea,select){border-radius:8px;border-color:#ebce972f}
+ html[data-page] :is(.page,#modal) :is(label,legend){font-size:1rem}
+ html[data-page] :is(.page,#modal) :is(.note,.experiment){border-color:#b395636e;background:#d9b27808;border-radius:0 9px 9px 0;color:#d5c9b7}
+ .page .bz strong{font-family:var(--script);font-weight:400}
+ .page td,.page th,.page .meta{font-variant-numeric:tabular-nums}
+ .page .tabs button{min-width:0}
+ .citePair summary span{display:inline-block;white-space:nowrap;margin-block:3px;line-height:1.45}
+ .topic .citePair{scroll-margin-block-start:5.5rem}
+ .page .tr-fan .tr-plate{background-color:#131009;box-shadow:-3px 1px 11px #0008,inset 0 0 0 2px #261a0b}
+ .page .tr-controls fieldset span{height:100%;align-content:center}
+ .page .tr-controls .tr-rev input{flex:none}
+ html[lang=en] .page .tr-controls .tr-rev small{text-align:right}
+ html[lang=en] .page .tr-controls fieldset strong{letter-spacing:.02em}
+ .page .tr-intro{font-family:var(--script)}
+ html[lang=en] .page .tr-intro{letter-spacing:.015em}
+ html[lang=en] .page :is(.tr-nav,.tr-bottom,.tr-slots){flex-wrap:wrap}
+ html[lang=en] .page .tr-bottom{gap:10px}
+ html[lang=en] .page .tr-bottom .btn{min-width:0}
+ .page .actions,.page .actions .btn{max-width:100%}
+ .page :is(.tr-note,.aiAction,.actions,.pagehead) .btn{white-space:normal}
+ .page .tr-note .btn{min-height:35px}
+ #siteHeader .menu{color:var(--foil)}
+ .page :is(.btn,.tabs button,.link):focus-visible{outline-offset:2px}
+ html[lang=en] :is(.page,.below,dialog){letter-spacing:0;line-height:1.55;overflow-wrap:anywhere}
+ html[lang=en] :is(.page,.below,dialog) :is(p,button,h1,h2,h3,small,.meta,.link,.tabs button,.btn,.teaser small,.topic h2){letter-spacing:normal}
+ html[lang=en] :is(.page,.below,dialog) :is(.btn,.link,.tabs button,.filterbar button,.jump button){font-size:1.12rem;white-space:normal;text-align:center}
+ html[lang=en] :is(.page,.below,dialog) :is(.tabs,.titlebar,.tr-read h2,.tr-bottom){flex-wrap:wrap}
+ html[lang=en] .page :is(p,.note,small){line-height:1.72;letter-spacing:0}
+ html[lang=en] .page :is(.dg-action,.pagehead,.titlebar) .actions{flex-wrap:wrap}
+ html[lang=en] .page .meter>span:first-child{min-width:4em}
+ html[lang=en] .page :is(.bazicols,.astrocols,.qColumns)>.panel{overflow-x:auto}
+ html[lang=en] .page .bz{font-size:.87rem;min-width:480px;overflow-wrap:normal}
+ html[lang=en] .page .bz strong{font-size:1.32rem}
+ html[lang=en] .tr-read h2 span{white-space:normal}
+ html[lang=en] :is(.trigrid,.hexlist,.signgrid){word-break:normal}
+ html[lang=en] .page .pal{font-size:.84rem;padding-inline:3px}
+ html[lang=en] .page .jump{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[lang=en] .page .jump button{padding-inline:6px;min-width:0}
+ html[lang=en] .page .years{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[lang=en] .page .years span{white-space:normal}
+ html[lang=en] .page .actions{row-gap:12px}
+ html[lang=en] .below .teaser{flex-wrap:wrap;gap:4px 12px}
+ @media(min-width:961px) and (max-width:1160px){
+  html[lang=en] #siteHeader .nav{display:none;position:absolute;inset:100% 0 auto;height:auto;padding:12px 3%;background:#151310;gap:0}
+  html[lang=en] #siteHeader .nav.open{display:grid;grid-template-columns:repeat(3,1fr)}
+  html[lang=en] #siteHeader .nav button{padding:12px;text-align:center}
+  html[lang=en] #siteHeader .menu{display:flex}
+  #siteHeader .head{width:94%}
+ }
+ @media(max-width:960px){
+  html[data-page]:not([data-page=home]) #siteHeader .nav.open{gap:0}
+  html #siteHeader .nav button{white-space:normal;line-height:1.3}
+  .pagehead>div:first-child{flex-basis:100%}
+ }
+ @media(max-width:720px){
+  #siteHeader .head{font-size:1rem}
+  .page .pagehead h1{font-size:1.96rem}
+  .page .pagehead{padding:22px 0;gap:16px}
+  .pagehead .crumb{margin-bottom:7px}
+  .page .pagehead+.columns,.page .columns,.page .stack{gap:16px}
+  html[data-page] .page :is(.btn,.btn.sm,.btn.primary,.link,.tabs button){letter-spacing:.02em;font-size:.98rem}
+  html[data-page] .page .tabs{gap:3px}
+  html[lang=en] .page .tabs button{font-size:1rem}
+  html[lang=en] .formcols .tabs:has([data-act^="switch:"]){display:grid;grid-template-columns:1fr 1fr}
+  html[lang=en] .page .tabs button{align-self:stretch;padding:.5em .18em}
+  html[lang=en] .page .jump{grid-template-columns:1fr 1fr}
+  html[lang=en] .page :is(.topic,.citePair){scroll-margin-block-start:8.25rem}
+  html[lang=en] .page .citePair summary span{margin-right:4px;padding:3px 6px}
+  html[lang=en] .page .citePair summary{font-size:.86rem}
+  html[lang=en] .page .jump button{font-size:1.04rem}
+  html[lang=en] .page :is(.dvOrder,.dvDay){grid-template-columns:1fr 1fr}
+  html[lang=en] .page :is(.dvTriplet,.dvHex){min-width:0}
+  html[lang=en] .page .dvHex .link{font-size:1rem}
+  html[lang=en] .page .hexitem{white-space:normal}
+  html[lang=en] .page .hexlist{grid-template-columns:1fr 1fr}
+  html[lang=en] .below .titlebar{gap:5px}
+  html[lang=en] .homeAlmanac .starAccess{font-size:0}
+  html[lang=en] .homeAlmanac .starAccess .ico{font-size:20px}
+ }
+ @media(max-width:480px){
+  html[data-page]:not([data-page=home]) #siteHeader .tools{gap:7px}
+  html[lang=en] #siteHeader .brand{font-size:18px}
+  html[lang=en] .page .dvFields{grid-template-columns:1fr}
+  html[lang=en] .page .formbuttons{align-items:flex-start}
+ }
+ @media(max-width:360px){
+  html[data-page]:not([data-page=home]) #siteHeader .tools{gap:3px}
+  #siteHeader .brand{font-size:19px}
+  html[lang=en] #siteHeader .brand{font-size:16px}
+ }
+}
+@media print{.engraving{display:none}}

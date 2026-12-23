@@ -1,0 +1,39 @@
+观星阁 · 地点数据说明
+2026-12-18
+
+大陆地级和县级名称、拼音、中心点
+AreaCity, Copyright (c) 2019 xiangyuecn, MIT，完整许可见 area-LICENSE.txt。
+https://github.com/xiangyuecn/AreaCity-JsSpider-StatsGov/releases/tag/2025.251231.260403
+使用 ok_data_level3 和 ok_geo。将 GCJ-02 参考点转换为近似 WGS-84，按行政区划代码整理上下级关系，补充了拼音、英文名、直辖市中心及地方管理区。
+区划代码核对使用中国行政区划代码库（CC0）及新疆维吾尔自治区人民政府公告。
+https://github.com/yescallop/areacodes/blob/master/data/2025.txt
+https://www.xinjiang.gov.cn/xinjiang/tzgg/202603/285e5d25b8ad4eae8df6b0f0efe847f6.shtml
+https://www.xinjiang.gov.cn/xinjiang/tzgg/202604/3691350b13064945947d8f78933ccb3e.shtml
+区划总数核对 https://www.xzqh.org/show/china/2026/index.html
+
+新增地区的近似驻地或参考点
+和康县 https://zh.wikipedia.org/wiki/和康縣
+和安县 https://zh.wikipedia.org/wiki/和安县
+岑岭县 https://zh.wikipedia.org/wiki/岑岭县
+草湖市 https://mapcarta.com/zh/N11058064108
+松岭区 https://mapcarta.com/zh/16413508
+新林区 https://mapcarta.com/zh/16413048
+呼中区 https://mapcarta.com/16418902
+Mapcarta 参考点来自 GeoNames、OpenStreetMap contributors 等。
+https://www.openstreetmap.org/copyright
+加格达奇区、松岭区、新林区、呼中区及大柴旦行政委员会作为额外地点收录，不计入正式县级代码统计。
+
+港澳台与海外城市
+GeoNames, https://www.geonames.org/ ，CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://download.geonames.org/export/dump/TW.zip
+https://download.geonames.org/export/dump/HK.zip
+https://download.geonames.org/export/dump/MO.zip
+https://download.geonames.org/export/dump/cities15000.zip
+选择台湾的 22 个县市及 368 个乡镇市区、香港 18 区、澳门 7 个堂区及路氹填海区的驻地或行政区参考点。整理简体中文名、常用英文名与地名分组。另保留原城市库港澳中心及海外城市。
+
+繁简检索
+OpenCC TSCharacters 常用地名字符子集，筛选并补充异写。OpenCC-Python，Copyright 2016。
+https://github.com/BYVoid/OpenCC
+Apache License 2.0 许可与声明见 opencc-LICENSE.txt。
+
+坐标仅供排盘选择参考，不能定位出生建筑。经纬度和时区可在表单内手动校正。行政区划变动可能导致历史地名与现名不同。

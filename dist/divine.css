@@ -1,0 +1,64 @@
+.dvClock{margin:22px 0;display:grid;gap:13px}
+.dvClock .spread{gap:6px}
+.dvClock label,.dvFields label{min-width:0}
+.dvFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dvFields[hidden],.dvFields [hidden]{display:none}
+.dvFields :is(input,select){min-width:0;max-width:100%}
+#dvNumbers{margin-top:16px}
+#dvNumbers:has([hidden]){grid-template-columns:1fr}
+.dvOrder,.dvDay,.dvTriplet{display:grid;gap:12px;text-align:center;margin:18px 0 24px}
+.dvOrder,.dvDay{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dvOrder span,.dvDay span{background:#827cb514;border:1px solid var(--border);border-radius:7px;padding:10px 3px;color:var(--gold)}
+.dvDay span{font-size:.94rem;color:var(--muted)}
+.dvDay b,.dvSix td strong{color:var(--gold);letter-spacing:.05em}
+.dvTriplet{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.dvHex{display:grid;justify-items:center;gap:10px}
+.dvHex+.dvHex{border-left:1px solid var(--border)}
+.dvHex .pict{width:min(78%,74px);margin:4px 0}
+.dvHex .link{font:600 1.12rem var(--serif);color:var(--gold)}
+.dvHex>span{font-size:.875rem;color:var(--muted)}
+.dvRefs{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:22px;font-size:.9rem}
+.dvRefs a{border-bottom:1px dotted currentColor}
+.dvRefs a:hover{border-bottom-style:solid}
+.dvCalc{margin-top:14px}
+.dvSix{min-width:0}
+.dvSix h2.subtitle{margin:0}
+.dvSix .extra h3{margin-top:0}
+.dvSix details{margin-top:18px}
+.dvScroll{overflow-x:auto;max-width:100%;padding:0 0 5px}
+.dvScroll table{min-width:650px;white-space:nowrap}
+.dvScroll table :is(td,th){padding:13px 8px;text-align:left}
+.dvScroll .dvLine{width:13%;min-width:90px}
+.dvLine .yaoline{display:inline-block;max-width:63%;height:6px;vertical-align:middle}
+.dvLine b,.dvFlag{margin-left:5px;color:var(--gold)}
+.dvFlag{font-size:.875rem;display:inline-block;background:#eeb56912;padding-inline:3px;border-radius:3px}
+.dvSwipe{display:none}
+@media(max-width:900px){
+ .dvSwipe{display:inline}
+ .dvDay{grid-template-columns:1fr 1fr;gap:8px}
+ .dvScroll table{font-size:.9rem;min-width:580px}
+ .dvScroll table :is(th,td){padding:11px 6px}
+ .dvFields{gap:10px}
+ .dvFields input{padding-inline:6px}
+}
+@media(max-width:530px){
+ .dvHex .link{font-size:1rem}
+ .dvFields input{font-size:1rem}
+ .dvHex .pict{width:62%}
+ .dvHex .yaoline{height:6px}
+ .dvOrder{gap:6px}
+}
+@media(max-width:390px){
+ .dvFields{grid-template-columns:1fr}
+ .dvHex .link{font-size:.92rem}
+ .dvHex>span{font-size:.813rem}
+}
+@media print{
+ .dvScroll{overflow:visible}
+ .dvScroll table{font-size:10pt;min-width:0}
+ .dvScroll table :is(td,th){padding:6px 2px}
+ .dvSwipe{display:none}
+ .dvDay b,.dvHex .link,.dvFlag,.dvLine b,.dvSix td strong{color:#66430b}
+ .dvLine .yaoline,.dvHex .yaoline{color:#243249}
+ .dvLine .moving,.dvHex .moving{color:#ac6810}
+}

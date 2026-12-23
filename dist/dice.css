@@ -1,0 +1,75 @@
+.dg{max-width:1080px}
+.dg #diceBoard{position:relative;isolation:isolate;text-align:center;overflow:hidden;border-color:#b8a7ee43;background:radial-gradient(ellipse at 50% 35%,#37297288,#16214dcc 57%,#0c1434f5),var(--lake,none) center 75%/cover}
+.dg #diceBoard:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(1.6px 1.6px at 12% 52%,#fff9cc 30%,transparent),radial-gradient(2.6px 2.6px at 65% 76%,#c7c8ff 24%,transparent),radial-gradient(1.7px 1.7px at 47% 34%,#ffe9ff 42%,transparent);background-size:137px 121px,227px 173px,182px 103px;opacity:.55;pointer-events:none}
+#dgForm{text-align:left;max-width:635px;margin:auto}
+#dgForm label{font-weight:600;color:var(--soft)}
+#dgForm small{font-weight:400}
+#dgForm input{background:#0a102fe6;border-color:#9fa4d660;color:#fff}
+#dgForm input:focus{border-color:var(--gold)}
+.dg-options,.dg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.dg-options{margin-top:5px}
+.dg-options .link{padding:6px}
+.dg .dg-stage{position:relative;width:min(100%,745px);margin:15px auto 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Anchor the contact shadow to the die even when a caption wraps. */
+.dg-stage figure{position:relative;isolation:isolate;margin:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;--roll:680ms}
+.dg-stage figure:nth-child(2){--roll:765ms}
+.dg-stage figure:nth-child(3){--roll:850ms}
+.dg-stage figure:before,.dg-stage figure:after{content:"";position:absolute;grid-area:1/1;z-index:-1;left:50%;transform:translateX(-50%);pointer-events:none}
+.dg-stage figure:before{width:128%;top:0;bottom:-8%;background:radial-gradient(closest-side,#ffdea034,hsla(var(--dc),36%,47%,.16) 57%,transparent)}
+.dg-stage figure:after{
+ width:min(78%,180px);height:13%;bottom:0;border-radius:50%;
+ background:radial-gradient(closest-side,#020201fb 10%,#090703d9 44%,#84623c4d 69%,#ddb57694 73%,transparent 76%,transparent 86%,#f8cf936e 89%,transparent 94%);
+ box-shadow:inset 0 -1px 1px #ffe1a959,0 2px 8px #05030288
+}
+.dg-gem{grid-area:1/1;width:80%;max-width:180px;aspect-ratio:1;margin:0 auto 9px;filter:drop-shadow(0 8px 7px #0503029c)}
+.dg-gem svg{display:block;width:100%;overflow:visible;letter-spacing:0;font-variant-emoji:text}
+@media (prefers-reduced-motion:no-preference){
+ #diceBoard[data-rolling] .dg-stage figure:after{animation:dg-contact var(--roll) ease-in-out}
+ #diceBoard[data-rolling] .dg-stage figure:before{animation:dg-flicker var(--roll) ease-out}
+ @keyframes dg-contact{
+  0%,50%,100%{transform:translateX(-50%);opacity:1}
+  22%{transform:translateX(-50%) scale(.73,.66);opacity:.42}
+  72%{transform:translateX(-50%) scale(.9,.8);opacity:.76}
+ }
+ @keyframes dg-flicker{0%,100%{opacity:1}25%{opacity:.52}52%{opacity:.9}75%{opacity:.77}}
+}
+.dg-stage figcaption{display:grid;gap:2px;margin-top:12px}
+.dg-stage strong,.dg-question,.dg-reading h2{font-family:var(--serif);font-size:clamp(1rem,2vw,1.4rem);letter-spacing:.06em;color:var(--soft)}
+.dg-stage figcaption small{font-size:.875rem;color:#cacedf}
+.dg-actions{justify-content:center}
+.dg-actions:has(:only-child) .btn{min-width:204px;letter-spacing:.15em;font-size:1.05rem}
+.dg-live:not(:empty){position:absolute;bottom:3px;left:0;width:100%;color:var(--gold);font-size:.875rem}
+.dg #diceBoard[data-rolling] button{opacity:.55;cursor:wait}
+.dg #diceBoard[data-rolling] figcaption,.dg #diceBoard[data-rolling] .dg-reading{opacity:.25}
+.dg-question{overflow-wrap:anywhere;line-height:1.6}
+.dg-reading{margin:0 auto 20px;max-width:710px;padding:20px 0 0;border-top:1px solid #e0c6aa3b;text-align:left}
+.dg-reading h2{color:var(--gold);font-size:clamp(1.1rem,2.5vw,1.55rem);letter-spacing:.025em;outline:none}
+.dg-reading p,.dg-cards p{margin-top:8px}
+.dg .dg-reading p{color:#edeef9}
+.dg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.dg-cards h3{margin:8px 0 14px;color:var(--soft);font-size:1.3rem}
+.dg-cards b{color:#cbb4ff;font-weight:500}
+.dg-cards section:nth-child(2) b{color:#a4cdff}
+.dg-cards section:nth-child(3) b{color:#88e1db}
+.dg-foot{margin:16px auto 0;text-align:center}
+@media screen and (min-width:741px){.dg #diceBoard{background-size:cover,208% auto;background-position:center,49% 65%}}
+@media(max-width:740px){
+ .dg .dg-stage{margin:16px auto 20px}
+ .dg-gem{width:95%;margin-bottom:5px}
+ .dg-stage figure:after{width:min(91%,182px)}
+ .dg-cards{grid-template-columns:1fr}
+ .dg-cards h3{display:inline-block;font-size:1.12rem;margin:0 12px 0 0}
+ .dg-cards small{display:block;margin-bottom:6px}
+ .dg .dg-result .dg-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .dg .dg-actions .btn{min-width:0}
+ .dg-reading{padding-top:14px;margin-bottom:16px}
+ .dg-live:not(:empty){position:static;margin-top:6px}
+ .dg-options{gap:8px}
+ .dg .dg-stage strong{font-size:1rem}
+}
+@media print{
+ .dg #diceBoard{background:white}
+ .dg #diceBoard:before,.dg-stage figure:before,.dg-stage figure:after{display:none}
+ .dg .dg-gem{filter:none;max-width:115px}
+ .dg .dg-cards b,.dg .dg-cards small,.dg-stage figcaption small{color:#293346}
+}

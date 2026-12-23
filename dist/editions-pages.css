@@ -1,0 +1,238 @@
+/* The palette feeds theme-pages.css. Keep print and the original Onyx edition untouched. */
+@media screen {
+ html[data-edition="paper"] {
+  --tp-mode:light;
+  --tp-ground:#f9efdf; --tp-sheet:#fff8ed; --tp-field:#fffaf2;
+  --tp-title:#1b1612; --tp-ink:#30251b; --tp-dim:#675441;
+  --tp-accent:#9d2218; --tp-line:#906e49;
+  --ed-brass:#795123; --ed-seal:#aa2418; --ed-alert:#922613;
+  --ed-edge:#a17948; --ed-shadow:#57331014; --ed-rule:#7951234a;
+  --ed-folio:linear-gradient(115deg,#fffaf0c9,#fff6e8a1);
+  --ed-surface:linear-gradient(125deg,#f8efdf4a,#fffbef5e),var(--paper-grain,none);
+  --ed-entry:#fff8e940; --ed-selected:#a51f1310;
+  --ed-art:radial-gradient(ellipse closest-side,#a965222e,transparent);
+ }
+ html[data-edition="lacquer"] {
+  --tp-mode:dark;
+  --tp-ground:#090604; --tp-sheet:#17100b; --tp-field:#110c08;
+  --tp-title:#fff1cf; --tp-ink:#f6ead4; --tp-dim:#c7b99e;
+  --tp-accent:#f4ca78; --tp-line:#bc9051;
+  --ed-brass:#e6b85d; --ed-seal:#db4324; --ed-alert:#ffa88e;
+  --ed-edge:#efb64e; --ed-shadow:#0201004d; --ed-rule:#dfab584b;
+  --ed-folio:linear-gradient(115deg,#25130df0,#120d09df 54%);
+  --ed-surface:radial-gradient(ellipse 65vw 65vh at 90% 20%,#62170c4f,transparent),
+    radial-gradient(ellipse 60vw 70vh at 12% 80%,#44130735,transparent);
+  --ed-entry:#0c060633; --ed-selected:#9d271834;
+  --ed-art:radial-gradient(ellipse closest-side,#c42b0e42,transparent);
+ }
+ html[data-page]:is([data-edition="paper"],[data-edition="lacquer"]) {
+  --metal-line:linear-gradient(90deg,transparent,var(--ed-edge) 38%,var(--ed-seal),var(--ed-edge) 62%,transparent);
+  & body {
+   background-color:var(--tp-ground); background-image:var(--ed-surface);
+   color-scheme:var(--tp-mode);
+  }
+  & body::before {display:none}
+  & .homeAlmanac {--highlight:var(--tp-accent);color:var(--tp-title)}
+  & .homeAlmanac .stampOrn {background:var(--ed-seal)}
+  & :is(.below,footer) {background:none;opacity:1}
+  & .below .panel {box-shadow:none}
+  & .below .titlebar .ico {color:var(--ed-brass)}
+  & :is(.page,#modal,.below,footer) ::selection {background:var(--tp-accent);color:var(--tp-ground)}
+  & :is(.page,#modal,.below,footer) :is(a,button,summary):focus-visible {
+   outline:2px solid var(--tp-accent);outline-offset:3px;
+  }
+  & .page .panel:not(#diceBoard,.tr-scene,.formcols>.panel,.tr-read,.tr-summary),
+  & #app .page .aiReview, & #modal, & #gxConversation {
+   border-color:var(--ed-rule); border-radius:3px;
+   background:var(--ed-folio);box-shadow:0 8px 28px var(--ed-shadow);
+  }
+  & #modal {
+   background-color:var(--tp-sheet);
+   box-shadow:0 20px 100px #16090363, inset 0 0 0 5px var(--tp-sheet), inset 0 0 0 6px var(--ed-rule);
+  }
+  & #modal::backdrop {background:#170e0991}
+  & :is(.page,#modal) :is(.note,.experiment) {
+   color:var(--tp-copy);background:var(--ed-entry);border-color:var(--ed-edge);border-radius:0;
+  }
+  & :is(.page,#modal) :is(input,select,textarea,.btn,.filterbar button) {border-color:var(--tp-key)}
+  & :is(.page,#modal) :is(input,select,textarea):focus {border-color:var(--gold)}
+  & :is(.page,#modal) :is(.warm,#error), & #gxConversation :is(.gx-confirm .gx-erase,.gx-progress.gx-error) {color:var(--ed-alert)}
+  & #modal .btn.primary {color:var(--gold);background:var(--ed-selected);border-color:currentColor}
+  & #modal .btn.primary:hover {color:var(--soft);background:var(--tp-wash)}
+  & .page .yaoline {color:var(--text)}
+  & .page .yaoline.moving {color:var(--gold)}
+
+  /* The six desks use the same ink and brass as their titleplates. */
+  & #app .page {
+   & .pagehead h1, & .formcols>.side h2, & .tr-title h1 {color:var(--soft)}
+   & .pagehead p.dim, & :is(input,textarea)::placeholder {color:var(--muted)}
+   & :is(.pagehead .actions,.tr-title,.tr-bar,.tr-nav) .btn:not(.primary),
+   & .tr-note .btn {color:var(--ed-brass)}
+   & :is(.pagehead .actions,.tr-title,.tr-bar,.tr-nav) .btn:not(.primary):hover,
+   & .tr-note .btn:hover {color:var(--gold);text-shadow:none;text-decoration:underline;text-underline-offset:.32em}
+   & .formcols>.side p {color:var(--tp-copy)}
+   & .formcols>.side .note {color:var(--muted);border-color:var(--ed-rule)}
+   & .formcols>.side.panel:not(#diceBoard), & .formcols .dvOrder span {border-color:var(--ed-rule)}
+   & .formcols .tabs button.on {color:var(--gold)}
+   & .formcols .tabs button.on:after {background:var(--ed-seal)}
+   & .formcols :is(input:not([type=radio],[type=checkbox]),textarea,select,#place-open),
+   &.dg #diceBoard #dgForm input, & .tr-controls #trAsk {
+    background-color:var(--ed-entry);color:var(--text);border-bottom-color:var(--tp-key);
+   }
+   & .formcols :is(input:not([type=radio],[type=checkbox]),textarea,select,#place-open):focus,
+   &.dg #diceBoard #dgForm input:focus, & .tr-controls #trAsk:focus {
+    border-color:var(--gold);background-color:var(--ed-selected);
+   }
+   & .btn.primary, & .tr-controls .btn.primary, &.dg #diceBoard .btn.primary {
+    color:var(--gold);
+    background:var(--metal-line) center bottom/100% 1px no-repeat,
+     radial-gradient(ellipse 49% 96% at 50% 110%,var(--ed-selected),transparent);
+   }
+   & .btn.primary:enabled:hover, &.dg #diceBoard .btn.primary:enabled:hover {
+    color:var(--soft);background-color:var(--ed-selected);text-shadow:none;filter:none;
+   }
+   & .sideArt {background:var(--ed-art);mix-blend-mode:normal}
+   & .sideArt::before, & .sideArt::after {
+    background:linear-gradient(90deg,transparent,var(--ed-edge));opacity:.75;
+   }
+   & .sideArt .relic {
+    border-radius:50%;mix-blend-mode:normal;filter:none;isolation:isolate;
+    background:radial-gradient(circle at 42% 38%,#251809,#0c0805 63%,#261708);
+    box-shadow:0 0 0 1px var(--ed-edge),0 0 0 5px var(--tp-ground),0 0 0 6px var(--ed-rule),0 10px 22px var(--ed-shadow);
+   }
+   & .sideArt .relic::before {
+    inset:-7%;border:1px solid var(--ed-rule);mask-image:none;
+    background:radial-gradient(circle at 80% 10%,var(--ed-seal) 1%,transparent 1.6%);
+   }
+   & .sideArt .relic::after {inset:5%;border-radius:50%}
+
+   /* Dice are already shaded individually, so only the typography changes. */
+   &.dg #diceBoard {
+    --soft:inherit;--text:inherit;--muted:inherit;--gold:inherit;--panel:inherit;--deep:inherit;
+    --tp-key:inherit;--tp-wash:inherit;--tp-copy:inherit;color:var(--text);color-scheme:inherit;
+   }
+   &.dg #diceBoard .dg-stage figcaption {color:var(--soft);text-shadow:none}
+   &.dg #diceBoard .dg-stage figcaption small {color:var(--muted)}
+   &.dg .dg-reading {background:none;border-color:var(--ed-rule)}
+   &.dg .dg-reading p {color:var(--tp-copy)}
+   &.dg .dg-cards b {color:var(--gold)}
+  }
+  & .wheel svg :is([fill="#0c172b"],[fill="#081428"]) {fill:#100e0a}
+  & .wheel svg [fill="#111f35"] {fill:#261c13}
+  & .wheel svg [stroke="#0c172b"] {stroke:#100e0a}
+
+  /* Keep the deck art intact. Draw fine astronomical circles behind the cards. */
+  & .tr-opening .tr-start {background:none}
+  & #app .tr-land:focus-visible {outline-offset:-12px}
+  & .tr-land::before {
+   background:
+    radial-gradient(circle closest-side,transparent 81%,var(--ed-rule) 81.25%,transparent 81.5% 87%,var(--ed-rule) 87.2%,transparent 87.5%),
+    var(--ed-art);
+   mask-image:none;
+  }
+  & .tr-land::after {
+   inset:29% 10%;border:1px solid var(--ed-rule);border-radius:50%;transform:rotate(-27deg);
+   background:radial-gradient(circle at 80% 10%,var(--ed-seal) 0.6%,transparent 0.85%);
+  }
+  & .tr-land .tr-gilt {box-shadow:inset 0 0 0 1px #ffe4a4bd,0 2px 0 #382307,0 3px 0 #dfa84ccf,0 12px 23px #28160650}
+  & .tr-title .btn::after {border-color:currentColor}
+  & .tr-moons, & .tr-credit span {color:var(--ed-brass)}
+  & #app .page .tr-controls {
+   & :is(.tr-inquiry,.tr-rev,fieldset) small {color:var(--muted)}
+   & fieldset input+span {color:var(--text);border-color:var(--ed-rule)}
+   & fieldset input:is(:checked,:hover)+span {color:var(--gold);border-color:currentColor;text-shadow:none}
+   & fieldset input:checked+span::after, & .btn.primary::before {background:var(--ed-seal);box-shadow:none}
+   & .tr-rev input {background:none;border-color:var(--muted)}
+   & .tr-rev input::before {background:var(--muted)}
+   & .tr-rev input:checked {background:var(--tp-wash);border-color:var(--gold)}
+   & .tr-rev input:checked::before {background:var(--gold);box-shadow:none}
+  }
+  & .tr-draw::before {background:var(--ed-art)}
+  & .tr-question, & .tr-nav, & .tr-slots, & .tr-bottom [role=status] {color:var(--muted);text-shadow:none}
+  & #trStep {color:var(--soft)}
+  & .tr-slots>*, & .tr-bottom, & #app .result :is(.tr-summary,.tr-read+.tr-read).panel {border-color:var(--ed-rule)}
+  & .tr-slots :is(.next-slot,.tr-remove) {color:var(--gold);border-color:currentColor}
+  & .tr-choice span, & #app .result .tr-read h2 span {color:var(--gold);text-shadow:none}
+  & .tr-choice[aria-pressed=true]::after {background:var(--ed-seal);box-shadow:0 0 0 1px var(--ed-edge)}
+
+  /* Reading index, AI follow-up and citations. */
+  & #app .page .joint .jump {
+   background:color-mix(in srgb,var(--tp-sheet) 95%,transparent);border-color:var(--ed-rule);
+   box-shadow:0 7px 20px var(--ed-shadow);
+   & button {color:var(--muted)}
+   & button:is(:hover,[aria-current]) {color:var(--gold);background:var(--ed-selected)}
+   & button:focus-visible {outline-offset:-2px}
+   & [aria-current]::before {background:var(--metal-line)}
+   & [aria-current]::after {background:var(--ed-seal);box-shadow:none}
+  }
+  & .joint .gx-ask-line {color:var(--gold)}
+  & .joint .gx-ask-line:hover {color:var(--soft);text-shadow:none}
+  & #gxConversation {
+   --thread-hairline:var(--ed-rule); --thread-depth:var(--deep);
+   & .gx-composer {border-color:var(--tp-key);border-radius:6px}
+   & .gx-composer:focus-within {border-color:var(--gold);box-shadow:0 0 0 3px var(--ed-selected)}
+   & #gxQuestion::placeholder, & .gx-source small, & .gx-copy {color:var(--muted)}
+   & .gx-thread {scrollbar-color:var(--tp-key) transparent}
+   & .gx-user {background:var(--tp-wash)}
+   & .gx-examples button {background:none;color:var(--tp-copy);border-color:var(--ed-rule)}
+   & :is(.gx-send,.gx-stop), & .gx-examples button:hover {
+    border-color:var(--tp-key);background:var(--ed-selected);color:var(--gold);
+   }
+   & .gx-send:disabled {color:var(--muted);border-color:var(--border);background:none}
+   & :is(.gx-send,.gx-stop):enabled:hover {color:var(--soft);border-color:var(--gold);background:var(--tp-wash)}
+   & .gx-source small span {color:var(--gold)}
+   & :is(.gx-chat-toggle,.gx-clear,.gx-confirm button,.gx-source button,.gx-copy):hover {
+    color:var(--gold);text-decoration:underline;text-underline-offset:.25em;
+   }
+   &[data-mode=openai] .gx-mode::before {color:var(--ed-seal);box-shadow:none}
+  }
+
+  /* Reading shelf, monthly almanac and birth-place lookup. */
+  & .rec-count::before {background:linear-gradient(90deg,var(--ed-rule),transparent)}
+  & :is(.rec-row,.rec-cover,.place-row,.place-current,.place-bottom,#place-adjust summary,.luna-grid,.luna-events) {
+   border-color:var(--ed-rule);
+  }
+  & .rec-row:is(:hover,:focus-within) {background:linear-gradient(110deg,var(--ed-selected),transparent)}
+  & .rec-options button {color:var(--muted)}
+  & .rec-options button:is(:hover,[aria-pressed=true]) {color:var(--gold);filter:none}
+  & #modal {
+   & .dismiss, & .luna-head strong {color:var(--soft)}
+   & .dismiss:hover, & .luna-head button, & .luna-when time, & .luna-events button {color:var(--gold)}
+   & .luna-grid button {color:var(--text)}
+   & .luna-grid button[aria-current=date] span {color:var(--gold)}
+   & .luna-grid button:is(:hover,[aria-pressed=true]),
+   & .place-picker button:is(:hover,:focus-visible,[aria-current=true]) {
+    border-color:var(--tp-key);background:var(--tp-wash);color:var(--gold);
+   }
+   & :is(.place-picker,.luna-grid) button:focus-visible {outline-offset:-2px}
+   & .place-list {scrollbar-color:var(--tp-key) transparent}
+  }
+  & .return-top {
+   background:var(--tp-sheet);color:var(--ed-brass);border-color:var(--ed-rule);
+   box-shadow:0 4px 15px var(--ed-shadow);
+  }
+  & .return-top:is(:hover,:focus-visible) {color:var(--tp-accent);border-color:currentColor;outline-color:currentColor}
+  & #toast {background:var(--tp-title);color:var(--tp-ground)}
+
+  @media(max-width:960px) {
+   & #app .page .formcols .side .sideArt .relic {
+    box-shadow:0 0 0 1px var(--ed-edge),0 3px 10px var(--ed-shadow);
+   }
+  }
+ }
+
+ html[data-page][data-edition="paper"] {
+  & :is(.page,#modal) {--tp-key:#9f815f}
+  & :is(.page,#modal) select {
+   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='m1 1 6 6 6-6' stroke='%2374512b' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+  }
+  & :is(.pagehead h1 .engraving,.rec-cover .crest) {filter:brightness(.66) saturate(1.25)}
+  /* Keep the five elemental hues in sync with the inline colours from charts.js. */
+  & .bz strong[style], & .meter i {filter:saturate(2.25) brightness(.45)}
+  & .wheel svg text:is([fill="#ffdc93"],[fill="#f5e2b9"]) {fill:var(--gold)}
+  & .trigrid svg [fill="#0d192d"] {fill:var(--soft);stroke:var(--ed-brass)}
+  & :is(.below,#modal) .moonData svg {filter:drop-shadow(0 4px 7px #51291126)}
+  & #modal .luna-grid button svg {filter:drop-shadow(0 0 1px #5f452b80)}
+ }
+}
+

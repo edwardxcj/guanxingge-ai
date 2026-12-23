@@ -1,0 +1,10 @@
+.netlify/
+.env
+.env.*
+node_modules/
+.DS_Store
+/server/owner.mjs
+/server/provision.mjs
+private-code*
+/*.html
+*.log

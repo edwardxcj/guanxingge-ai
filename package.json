@@ -1,0 +1,17 @@
+{
+  "name": "guanxingge",
+  "private": true,
+  "version": "4.3.0",
+  "scripts": {
+    "build:scene": "node build-scene.mjs",
+    "offline": "node offline.cjs",
+    "test": "node --test tests/*.cjs tests/*.mjs"
+  },
+  "devDependencies": {
+    "three": "0.179.1",
+    "esbuild": "0.28.1"
+  },
+  "dependencies": {
+    "openai": "7.77.0"
+  }
+}
