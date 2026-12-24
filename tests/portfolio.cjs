@@ -1,10 +1,10 @@
 'use strict'
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const read=file=>fs.readFileSync(path.join(__dirname,'../dist',file),'utf8')
-const html=read('portfolio/index.html')
+let html
 const apex='https://changjianxiong.com',www='https://www.changjianxiong.com'
-assert.match(html,/<body inert>/)
-assert.doesNotMatch(html,/\b(?:ambience|joint|collection|cloud)\.js/)
+
+
 
 // Exercise the actual preview scripts in document order. Only the renderers
 // are instrumented here; their animation clocks have separate tests.
@@ -54,9 +54,25 @@ function exercise(edition,expected,query='',origin=apex){
  assert.deepEqual(calls.slice(1),[false,true,false])
  assert.deepEqual(access,[])
 }
-exercise('lacquer','lacquer')
-exercise('onyx','onyx')
-exercise('lacquer','lacquer','&www=1',www)
-exercise('onyx','onyx','&www=1',www)
-exercise('paper','onyx','&www=https://example.org')
-console.log('Portfolio home only, English editions, no storage and trusted playback passed.')
+async function verify(){
+ const {default:serve,config}=await import('../netlify/functions/portfolio.mjs')
+ const request=method=>serve(new Request('https://example.org/portfolio/?edition=lacquer',{method}))
+ assert.ok(config.path.includes('/portfolio/'))
+ const response=await request('GET')
+ assert.equal(response.status,200)
+ assert.equal(response.headers.get('Content-Security-Policy').match(/frame-ancestors ([^;]+)/)[1],apex+' '+www)
+ assert.equal(response.headers.get('X-Frame-Options'),null)
+ assert.equal((await request('POST')).status,405)
+ assert.equal(await (await request('HEAD')).text(),'')
+ html=await response.text()
+ assert.match(html,/<body inert>/)
+ assert.doesNotMatch(html,/\b(?:ambience|joint|collection|cloud)\.js/)
+ assert.match(read('_redirects'),/^\/portfolio\/calibre\.jpg\s+\/calibre\.jpg\s+200\s*$/)
+ exercise('lacquer','lacquer')
+ exercise('onyx','onyx')
+ exercise('lacquer','lacquer','&www=1',www)
+ exercise('onyx','onyx','&www=1',www)
+ exercise('paper','onyx','&www=https://example.org')
+ console.log('Portfolio home only, English editions, no storage and trusted playback passed.')
+}
+verify().catch(error=>{console.error(error);process.exitCode=1})
