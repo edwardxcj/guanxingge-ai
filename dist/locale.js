@@ -3,8 +3,9 @@
 // values and even the live renderer retain their original identity and state.
 const GXLocale=(()=>{
  const key='guanxing:language:v1',html=document.documentElement
- let english=false
- try{english=localStorage.getItem(key)==='en'}catch{}
+ const preview=html?.dataset?.preview==='portfolio'
+ let english=preview
+ if(!preview)try{english=localStorage.getItem(key)==='en'}catch{}
  const terms=new Map(),exact=new Map(),rules=[],cache=new Map()
  const source=new WeakMap()
  const han=/[\u3400-\u9fff]/
@@ -93,6 +94,7 @@ const GXLocale=(()=>{
   }
  }
  function toggle(){
+  if(preview)return
   english=!english
   try{localStorage.setItem(key,english?'en':'zh-CN')}catch{}
   refresh()

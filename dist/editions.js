@@ -13,6 +13,7 @@ const GXEditions=(()=>{
  })
  const key='guanxing:edition:v2',root=document.documentElement,dialog=$('#editionDialog')
  const allowed=v=>typeof v==='string'&&Object.hasOwn(editions,v)
+ const preview=root?.dataset?.preview==='portfolio'
  let id='onyx'
  function apply(value,persist){
   id=value
@@ -20,7 +21,7 @@ const GXEditions=(()=>{
   $('meta[name="theme-color"]')?.setAttribute?.('content',editions[id][2])
   if(persist)try{localStorage.setItem(key,id)}catch{}
  }
- try{
+ if(!preview)try{
   const saved=localStorage.getItem(key)
   if(allowed(saved))id=saved
  }catch{}
@@ -28,12 +29,13 @@ const GXEditions=(()=>{
  if(window.location?.href&&typeof URL!=='undefined'){
   const url=new URL(location.href)
   link=url.searchParams.get('edition')
-  if(allowed(link)){
+  if(!preview&&allowed(link)){
    url.searchParams.delete('edition')
    try{history.replaceState(history.state,'',url.href)}catch{}
   }
  }
- apply(allowed(link)?link:id,allowed(link))
+ if(preview)apply(link==='lacquer'?'lacquer':'onyx',false)
+ else apply(allowed(link)?link:id,allowed(link))
  const symbol='<svg class="edGlyph" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">'+
   '<circle cx="14" cy="14" r="10.6"/><path fill="currentColor" stroke="none" d="M14 3.4a10.6 10.6 0 0 0 0 21.2V3.4Z"/>'+
   '<path d="M18.8 5.2q.55 5.45 5.8 5.8-5.25.55-5.8 5.8-.55-5.25-5.8-5.8 5.25-.35 5.8-5.8Z" stroke="none" fill="currentColor"/></svg>'
@@ -53,7 +55,7 @@ const GXEditions=(()=>{
   dialog.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
  }
  function choose(value){
-  if(!allowed(value))return
+  if(preview||!allowed(value))return
   if(dialog.open)dialog.close()
   if(value===id)return
   if(page==='home')GXHome.stop()
