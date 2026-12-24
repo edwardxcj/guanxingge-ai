@@ -2,7 +2,7 @@
 // One persistent instrument per visit. Changing the viewport keeps the
 // renderer, the user's rotation and the current playback state intact.
 const GXHome=(()=>{
- let paused=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ let paused=document.documentElement?.dataset?.preview==='portfolio'||!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
  let viewing=false, opener=null, instrument=null
  const control=(action,label,shape)=>'<button type="button" aria-label="'+label+'" title="'+label+'" data-act="'+action+'">'+vector(glyph[shape])+'</button>'
  function head(){
@@ -72,6 +72,16 @@ const GXHome=(()=>{
   instrument?.stop()
   instrument=null
  }
+ function setPaused(value,button=$('[data-act="scenePause"]')){
+  if(paused===value)return
+  paused=value
+  instrument?.pause(paused)
+  if(!button)return
+  const label=paused?'继续自转':'暂停自转'
+  button.setAttribute('aria-label',label)
+  button.title=label
+  button.innerHTML=vector(glyph[paused?'play':'pause'])
+ }
  function act(action,button){
   if(page!=='home')return false
   switch(action){
@@ -80,18 +90,10 @@ const GXHome=(()=>{
    case 'orbitReset':instrument?.reset();break
    case 'orbitView':setView(true,button);break
    case 'orbitExit':setView(false);break
-   case 'scenePause':{
-    paused=!paused
-    instrument?.pause(paused)
-    const label=paused?'继续自转':'暂停自转'
-    button.setAttribute('aria-label',label)
-    button.title=label
-    button.innerHTML=vector(glyph[paused?'play':'pause'])
-    break
-   }
+   case 'scenePause':setPaused(!paused,button);break
    default:return false
   }
   return true
  }
- return {header:head,hero,start,stop,act}
+ return {header:head,hero,start,stop,act,setPaused}
 })()
